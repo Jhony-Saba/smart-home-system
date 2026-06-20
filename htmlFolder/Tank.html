@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tank Water Levels</title>
+  <link rel="stylesheet" href="../cssFolder/tank.css" />
+</head>
+<body>
+  <iframe class="page-bg" src="../htmlFolder/main.html" title="Main page background"></iframe>
+  <main class="panel">
+    <header class="panel__header">
+      <p class="panel__eyebrow">Smart Home</p>
+      <h1 class="panel__title">Water Tank Monitoring</h1>
+      <p class="panel__subtitle">Live levels from database for tank device 1 and 2.</p>
+    </header>
+
+    <section class="tanks">
+      <article class="tank-card">
+        <h2 class="tank-title">Tank 1</h2>
+        <div class="tank-shell">
+          <div class="water" id="water1"></div>
+        </div>
+        <p class="percent" id="percent1">--%</p>
+        <p class="status" id="status1">Waiting for data...</p>
+      </article>
+
+      <article class="tank-card">
+        <h2 class="tank-title">Tank 2</h2>
+        <div class="tank-shell">
+          <div class="water" id="water2"></div>
+        </div>
+        <p class="percent" id="percent2">--%</p>
+        <p class="status" id="status2">Waiting for data...</p>
+      </article>
+    </section>
+
+    <section class="pump-section" aria-label="Water pump control">
+      <button class="control control--pump" type="button" id="water-pump" data-device-id="14" data-room-id="5">
+        <span class="control__label">Water Pump</span>
+        <span class="status status--off">off</span>
+      </button>
+      <p class="status" id="pumpHint">Pump can run only when Tank 1 is 80% or less and Tank 2 is at least 20%.</p>
+    </section>
+
+    <p class="footer" id="lastUpdate">Last update: --</p>
+    <button class="back" type="button">Back</button>
+  </main>
+
+  <script>
+    const TANK_API_URL = "../phpFolder/Tank.php";
+    const DEVICE_API_URL = "../phpFolder/Tank.php";
+    const TANK_ROOM_ID = 5;
+    const latestTankLevels = { 1: null, 2: null };
+
+    function tankState(p) {
+      if (p === null) return { label: "No data", className: "status-nodata" };
+      if (p >= 80) return { label: "Full", className: "status-full" };
+      if (p >= 35) return { label: "Medium", className: "status-medium" };
+      return { label: "Low", className: "status-low" };
+    }
+
+    function setStatusState(el, state) {
+      el.className = `status ${state.className}`;
+      el.textContent = state.label;
+    }
+
+    function applyPumpStatusStyle(statusElement, statusValue) {
+      const normalized = String(statusValue).trim().toLowerCase();
+      const active = normalized === "on" ? "on" : "off";
+      statusElement.textContent = active;
+      statusElement.classList.remove("status--on", "status--off");
+      statusElement.classList.add(active === "on" ? "status--on" : "status--off");
+    }
+
+    function getPumpSafetyMessage() {
+      if (latestTankLevels[1] !== null && latestTankLevels[1] > 80) {
+        return "Tank 1 is above 80%. Pump turns off automatically.";
+      }
+      if (latestTankLevels[2] !== null && latestTankLevels[2] < 20) {
+        return "Tank 2 is below 20%. Pump turns off automatically.";
+      }
+      return "";
+    }
+
+    function updatePumpAvailability() {
+      const pumpButton = document.getElementById("water-pump");
+      const hint = document.getElementById("pumpHint");
+      const message = getPumpSafetyMessage();
+      const blocked = message !== "";
+
+      pumpButton.disabled = blocked;
+      pumpButton.title = blocked ? message : "";
+      hint.textContent = blocked
+        ? message
+        : "Pump can run only when Tank 1 is 80% or less and Tank 2 is at least 20%.";
+      hint.className = blocked ? "status status-low" : "status status-medium";
+    }
+
+    function renderTank(tankNo, value) {
+      const water = document.getElementById(`water${tankNo}`);
+      const percent = document.getElementById(`percent${tankNo}`);
+      const status = document.getElementById(`status${tankNo}`);
+
+      if (value === null || Number.isNaN(value)) {
+        latestTankLevels[tankNo] = null;
+        water.style.height = "0%";
+        percent.textContent = "--%";
+        setStatusState(status, tankState(null));
+        return;
+      }
+
+      const clamped = Math.max(0, Math.min(100, Number(value)));
+      latestTankLevels[tankNo] = clamped;
+      water.style.height = `${clamped}%`;
+      percent.textContent = `${clamped.toFixed(0)}%`;
+      setStatusState(status, tankState(clamped));
+    }
+
+    async function loadPumpStatus() {
+      const pumpButtons = Array.from(document.querySelectorAll(".control--pump"));
+
+      if (pumpButtons.length === 0) {
+        return;
+      }
+
+      const roomId = Number(pumpButtons[0].dataset.roomId);
+
+      try {
+        const response = await fetch(`${DEVICE_API_URL}?room_id=${roomId}`, { cache: "no-store" });
+        const result = await response.json();
+
+        if (result.status !== "success" || !Array.isArray(result.devices)) {
+          return;
+        }
+
+        pumpButtons.forEach((pumpButton) => {
+          const statusElement = pumpButton.querySelector(".status");
+          const deviceId = Number(pumpButton.dataset.deviceId);
+          const pump = result.devices.find((d) => Number(d.device_id) === deviceId);
+          if (pump && statusElement) {
+            applyPumpStatusStyle(statusElement, pump.status);
+          }
+        });
+      } catch (error) {
+      }
+    }
+
+    async function fetchLevels() {
+      try {
+        const [tank1Response, tank2Response] = await Promise.all([
+          fetch(`${TANK_API_URL}?room_id=${TANK_ROOM_ID}&tank=1`, { cache: "no-store" }),
+          fetch(`${TANK_API_URL}?room_id=${TANK_ROOM_ID}&tank=2`, { cache: "no-store" })
+        ]);
+
+        const tank1Payload = await tank1Response.json();
+        const tank2Payload = await tank2Response.json();
+
+        if (!tank1Payload.success && !tank2Payload.success) {
+          throw new Error("Failed to load tank levels");
+        }
+
+        renderTank(1, tank1Payload.success ? tank1Payload.tank_value : null);
+        renderTank(2, tank2Payload.success ? tank2Payload.tank_value : null);
+        updatePumpAvailability();
+        await loadPumpStatus();
+
+        const updatedAt = tank1Payload.last_updated || tank2Payload.last_updated || null;
+        const updated = updatedAt
+          ? new Date(updatedAt).toLocaleString()
+          : new Date().toLocaleString();
+        document.getElementById("lastUpdate").textContent = `Last update: ${updated}`;
+      } catch (error) {
+        setStatusState(document.getElementById("status1"), {
+          label: "Connection error",
+          className: "status-error",
+        });
+        setStatusState(document.getElementById("status2"), {
+          label: "Connection error",
+          className: "status-error",
+        });
+      }
+    }
+
+    async function togglePump(event) {
+      const pumpButton = event.currentTarget;
+      const statusElement = pumpButton.querySelector(".status");
+      const currentStatus = statusElement.textContent.trim().toLowerCase();
+      const nextStatus = currentStatus === "on" ? "off" : "on";
+      const safetyMessage = getPumpSafetyMessage();
+
+      if (nextStatus === "on" && safetyMessage) {
+        alert(safetyMessage);
+        await loadPumpStatus();
+        return;
+      }
+
+      const payload = {
+        device_id: Number(pumpButton.dataset.deviceId),
+        room_id: Number(pumpButton.dataset.roomId),
+        status: nextStatus
+      };
+
+      try {
+        const response = await fetch(DEVICE_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const result = await response.json();
+
+        if (result.status === "success") {
+          applyPumpStatusStyle(statusElement, result.new_status);
+          updatePumpAvailability();
+          return;
+        }
+
+        await loadPumpStatus();
+        alert(result.message || "Failed to update pump status");
+      } catch (error) {
+        alert("Connection error");
+      }
+    }
+
+    fetchLevels();
+    setInterval(fetchLevels, 3000);
+    Array.from(document.querySelectorAll(".control--pump")).forEach((button) => {
+      button.addEventListener("click", togglePump);
+    });
+
+    document.querySelector(".back").addEventListener("click", () => {
+      window.location.href = "../htmlFolder/main.html";
+    });
+  </script>
+</body>
+</html>

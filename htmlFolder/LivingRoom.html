@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Living Room Control</title>
+    <link rel="stylesheet" href="../cssFolder/livingRoom.css" />
+</head>
+<body>
+    <iframe class="page-bg" src="../htmlFolder/main.html" title="Main page background"></iframe>
+    <main class="panel">
+        <header class="panel__header">
+            <p class="panel__eyebrow">Smart Home</p>
+            
+            <h1 class="panel__title">Living Room</h1>
+            <p class="panel__subtitle">Control lights, TV, and AC from one place.</p>
+            
+        </header>
+
+        <section class="controls" aria-label="Living room controls">
+            <button class="control control--light" type="button" id="light" data-device="Light" data-device-id="1" data-room-id="3">
+                <span class="control__label">Light</span>
+                <span class="status status--off">off</span>
+            </button>
+
+            <button class="control control--tv" type="button" id="tv" data-device="TV" data-device-id="2" data-room-id="3">
+                <span class="control__label">TV</span>
+                <span class="status status--off">off</span>
+            </button>
+
+            <button class="control control--ac" type="button" id="ac" data-device="AC" data-device-id="3" data-room-id="3">
+                <span class="control__label">AC</span>
+                <span class="status status--off">off</span>
+            </button>
+           
+        </section>
+         <button class="back" type="button">
+                back
+            </button>
+    </main>
+    <script  src="../JsFolder/LivingRoom.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "port": "COM3",
+  "configuration": "esp32_devkit",
+  "output": "build",
+  "board": "esp32:esp32:esp32",
+  "programmer": "",
+  "useProgrammer": false,
+  "optimize_for_debug": false,
+  "configurationRequired": true,
+  "compile_profile": "",
+  "sketch": "esp32_client.ino",
+  "monitorPortSettings": {
+    "port": "COM3",
+    "baudRate": 115200,
+    "lineEnding": "\r\n",
+    "dataBits": 8,
+    "parity": "none",
+    "stopBits": "one"
+  }
+}

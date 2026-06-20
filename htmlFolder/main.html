@@ -1,0 +1,219 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>Smart Home System - Main Page</title>
+  <link rel="stylesheet" href="../cssFolder/main.css?v=20260506">
+</head>
+<body>
+  <header>
+    <!-- Left -->
+    <div class="logo">🏠 HomeIQ</div>
+
+    <!-- Center -->
+    <nav>
+      <a href="#" id="Dashboard">Dashboard</a>
+      <a href="#" id="Prompt">Prompt</a>
+      <a href="../htmlFolder/Security.html" target="_parent">Security</a>
+</nav>
+
+    <!-- Right -->
+    <div class="right">
+<span class="status" id="internet-status">Internet: Offline</span>
+      <span class="status">Mode: Home</span>
+      <button id="notification-btn" class="icon-btn icon-only" aria-label="Notifications" title="Notifications">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M15 17h5l-1.4-1.4A2 2 0 0 1 18 14.2V11a6 6 0 1 0-12 0v3.2c0 .5-.2 1-.6 1.4L4 17h5"/>
+          <path d="M9.5 17a2.5 2.5 0 0 0 5 0"/>
+        </svg>
+      </button>
+      <button class="icon-btn with-icon" onclick="location.href='../htmlFolder/profile.html'" aria-label="Profile" title="Profile">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="8" r="3.4"/>
+          <path d="M5.5 19a6.5 6.5 0 0 1 13 0"/>
+        </svg>
+        <span class="btn-label">Profile</span>
+      </button>
+    </div>
+  </header>
+  <section class="voice-box" id="command-box">
+    <h2>Send Command</h2>
+    <p class="voice-help">Type your command and send it to the website.</p>
+
+    <div class="voice-row">
+      <input id="cmd-text" class="voice-text" style="min-height:auto; height:44px; resize:none;" type="text" placeholder="Example: turn on living room light" />
+      <button id="cmd-send" class="voice-send-btn" type="button">Send</button>
+    </div>
+
+    <p id="cmd-status" class="voice-status"></p>
+    <pre id="cmd-out" style="display:none;"></pre>
+  </section class="code">
+
+  <script>
+  (function() {
+    const endpoint = '../phpFolder/sendCommand.php';
+    const textEl = document.getElementById('cmd-text');
+    const sendBtn = document.getElementById('cmd-send');
+    const statusEl = document.getElementById('cmd-status');
+    const outEl = document.getElementById('cmd-out');
+
+    function setStatus(msg) { statusEl.textContent = msg || ''; }
+
+    function showJson(obj) {
+      outEl.style.display = 'none';
+      outEl.textContent = '';
+
+      // Show a short human-friendly status line.
+      if (obj && obj.device) {
+        const name = obj.device.device_name ? String(obj.device.device_name) : ('Device ' + obj.device.device_id);
+        const prev = obj.device.previous_status != null ? String(obj.device.previous_status) : '';
+        const next = obj.device.new_status != null ? String(obj.device.new_status) : (obj.device.requested_status != null ? String(obj.device.requested_status) : '');
+        if (prev && next) setStatus(`${name}: ${prev} → ${next}`);
+        else if (next) setStatus(`${name}: ${next}`);
+        else if (obj.message) setStatus(String(obj.message));
+        return;
+      }
+
+      if (obj && obj.summary) {
+        setStatus(`Room updated. Changed: ${obj.summary.changed}, Failed: ${obj.summary.failed}`);
+        return;
+      }
+
+      if (obj && obj.message) {
+        setStatus(String(obj.message));
+      }
+    }
+ async function send() {
+      const command = (textEl.value || '').trim();
+            const lower = command.toLowerCase();
+      let pass = '';
+      if ((lower.includes('main door') || (lower.includes('door') && !lower.includes('bedroom'))) && (lower.includes('open') || lower.includes('unlock') || lower.includes('turn on'))) {
+        pass = window.prompt('Enter main door password/code:', '') || '';
+        pass = String(pass).trim();
+        if (!/^\\d+$/.test(pass)) { setStatus('Door password is required (numbers only).'); return; }
+      }
+if (!command) { setStatus('Enter a command first.'); return; }
+      setStatus('Sending…');
+      outEl.style.display = 'none';
+      outEl.textContent = '';
+      try {
+        const resp = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(pass ? { command, pass } : { command })
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok || (data && data.success === false)) {
+          const msg = (data && (data.error || data.message)) ? (data.error || data.message) : ('HTTP ' + resp.status);
+          throw new Error(msg);
+        }
+        showJson(data);
+      } catch (e) {
+        setStatus('Failed: ' + (e.message || e));
+      }
+    }
+
+    sendBtn.addEventListener('click', send);
+    textEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') send(); });
+  })();
+  </script>
+<div class="container">
+    <div class="menu-header">
+      <p class="menu-tag">HomeIQ Control Hub</p>
+      <h2>Choose a Room</h2>
+      <p class="menu-lead">Pick a room to control devices, security, and automation instantly.</p>
+    </div>
+
+    <div class="menu">
+      <button class="btn maindoors" onclick="location.href='../htmlFolder/MainDoor.html'">
+        <span class="btn-id">01</span>
+        <span class="btn-title">Main Doors</span>
+        <span class="btn-sub">Access and lock control</span>
+      </button>
+
+      <button class="btn livingroom" onclick="location.href='../htmlFolder/LivingRoom.html'">
+        <span class="btn-id">02</span>
+        <span class="btn-title">Living Room</span>
+        <span class="btn-sub">Comfort and lighting scene</span>
+      </button>
+
+      <button class="btn kitchen" onclick="location.href='../htmlFolder/Kitchen.html'">
+        <span class="btn-id">03</span>
+        <span class="btn-title">Kitchen</span>
+        <span class="btn-sub" id="kitchen-panel-status">Cooking safety and climate</span>
+      </button>
+
+      <button class="btn bedroom" onclick="location.href='../htmlFolder/Bedroom.html'">
+        <span class="btn-id">04</span>
+        <span class="btn-title">Bedroom</span>
+        <span class="btn-sub">Sleep mode and privacy</span>
+      </button>
+
+      <button class="btn tank" onclick="location.href='../htmlFolder/Tank.html'">
+        <span class="btn-id">05</span>
+        <span class="btn-title">Tank</span>
+        <span class="btn-sub">Water level and pumping</span>
+      </button>
+
+      <button class="btn sensors" onclick="location.href='../htmlFolder/sensor.html'">
+        <span class="btn-id">06</span>
+        <span class="btn-title">Sensors</span>
+        <span class="btn-sub">Live status and alerts</span>
+      </button>
+    </div>
+  </div>
+
+  <section class="company-info">
+    <h2>HomeIQ Company Information</h2>
+    <p class="company-text">
+      HomeIQ provides smart home installation, automation setup, security integration,
+      and scheduled maintenance services.
+    </p>
+
+    <div class="company-grid">
+      <article class="info-card">
+        <h3>Contact</h3>
+        <p><strong>Phone:</strong> <a href="https://wa.me/96178868044/" target="_blank">+961 78 868 044</a></p>
+        <p><strong>Email:</strong> <a href="https://mail.google.com/mail/u/0/#inbox" target="_blank">Smarthome@gmail.com</a></p>
+      </article>
+
+      <article class="info-card">
+        <h3>Maintenance</h3>
+        <p><strong>Maintenance Number:</strong> <a href="https://wa.me/96176111222" target="_blank">+961 76 111 222</a></p>
+        <p><strong>Availability:</strong> 24/7 Emergency Support</p>
+      </article>
+
+      <article class="info-card">
+        <h3>Office</h3>
+        <p><strong>Address:</strong> Beirut, Lebanon</p>
+        <p><strong>Working Hours:</strong> Mon-Sat, 8:00 AM - 6:00 PM</p>
+      </article>
+    </div>
+  </section>
+<script src="../JsFolder/main.js?v=20260506"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

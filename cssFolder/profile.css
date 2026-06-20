@@ -1,0 +1,242 @@
+﻿* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --ink: #0b1020;
+    --muted: #667085;
+    --panel: #f8fafc;
+    --shadow: 0 20px 50px rgba(15, 23, 42, 0.18);
+    --light: #fef3c7;
+    --light-deep: #f59e0b;
+    --tv: #e0f2fe;
+    --tv-deep: #0284c7;
+    --ac: #dcfce7;
+    --ac-deep: #16a34a;
+    --danger: #b91c1c;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    color: var(--ink);
+    background:
+        radial-gradient(circle at top left, #fef9c3 0%, transparent 45%),
+        radial-gradient(circle at top right, #e0f2fe 0%, transparent 40%),
+        radial-gradient(circle at bottom right, #dcfce7 0%, transparent 45%),
+        #f1f5f9;
+    padding: 88px 16px 32px;
+}
+
+.page-bg {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    z-index: 0;
+    opacity: 1;
+    pointer-events: none;
+}
+
+.topbar {
+    position: fixed;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+}
+
+.topbar-main-link {
+    display: inline-block;
+    border: 0;
+    padding: 12px 22px;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.12);
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.topbar-main-link:hover {
+    transform: translateY(-2px);
+}
+
+.container {
+    width: min(900px, 94vw);
+    margin: 0 auto;
+    display: grid;
+    gap: 20px;
+    position: relative;
+    z-index: 10;
+}
+
+.card {
+    background: var(--panel);
+    border-radius: 28px;
+    padding: 28px;
+    box-shadow: var(--shadow);
+    display: grid;
+    gap: 14px;
+}
+
+h1,
+h2,
+h3 {
+    color: var(--ink);
+}
+
+h1 {
+    font-size: clamp(2rem, 3vw, 2.4rem);
+}
+
+.meta {
+    color: var(--muted);
+}
+
+.message {
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    width: fit-content;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.message.success {
+    background: rgba(220, 252, 231, 0.98);
+    color: #15803d;
+    border: 1px solid rgba(21, 128, 61, 0.2);
+    box-shadow: 0 8px 18px rgba(21, 128, 61, 0.14);
+}
+
+.message.error {
+    background: rgba(254, 226, 226, 0.95);
+    color: #b91c1c;
+    border: 1px solid rgba(185, 28, 28, 0.2);
+    box-shadow: 0 8px 18px rgba(185, 28, 28, 0.12);
+}
+
+.form-grid {
+    display: grid;
+    gap: 10px;
+}
+
+label {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+input,
+textarea,
+select,
+button {
+    font: inherit;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    border: 1px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 12px 14px;
+    background: #fff;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: #7dd3fc;
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+}
+
+.door-password-input.is-invalid {
+    border-color: #dc2626;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
+}
+
+.door-password-input.is-valid {
+    border-color: #16a34a;
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18);
+}
+
+button,
+.back-btn {
+    border: 0;
+    padding: 12px 20px;
+    border-radius: 22px;
+    background: linear-gradient(140deg, #2563eb, #1d4ed8);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    box-shadow: 0 14px 30px rgba(37, 99, 235, 0.35);
+    width: fit-content;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+}
+
+button:hover,
+.back-btn:hover {
+    transform: translateY(-4px);
+    filter: brightness(1.06);
+}
+
+button:active,
+.back-btn:active {
+    transform: translateY(0);
+}
+
+button:focus-visible,
+.back-btn:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.35);
+    outline-offset: 2px;
+}
+
+.btn-add {
+    background: linear-gradient(140deg, #0ea5e9, #0284c7);
+    box-shadow: 0 14px 30px rgba(2, 132, 199, 0.35);
+}
+
+.btn-remove {
+    background: linear-gradient(140deg, #ef4444, #dc2626);
+    color: #fff;
+    box-shadow: 0 14px 30px rgba(220, 38, 38, 0.3);
+}
+
+.remove-form {
+    border-top: 1px dashed #cbd5e1;
+    margin-top: 8px;
+    padding-top: 16px;
+}
+
+.guest-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+}
+
+@media (max-width: 700px) {
+    .card {
+        padding: 18px;
+        border-radius: 20px;
+    }
+
+    button,
+    .back-btn {
+        width: 100%;
+        text-align: center;
+    }
+}

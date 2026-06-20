@@ -1,0 +1,59 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="800" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0E2B4A"/>
+      <stop offset="1" stop-color="#1F5C72"/>
+    </linearGradient>
+    <linearGradient id="door" x1="140" y1="140" x2="530" y2="700" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5E3A22"/>
+      <stop offset="1" stop-color="#3E2413"/>
+    </linearGradient>
+    <linearGradient id="phone" x1="720" y1="120" x2="1100" y2="730" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1D2E44"/>
+      <stop offset="1" stop-color="#0E1826"/>
+    </linearGradient>
+    <filter id="shadow" x="0" y="0" width="1400" height="900" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#05111F" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <circle cx="1040" cy="120" r="150" fill="#63B3FF" fill-opacity="0.18"/>
+  <circle cx="190" cy="110" r="130" fill="#54E1C1" fill-opacity="0.15"/>
+
+  <g filter="url(#shadow)">
+    <rect x="100" y="100" width="470" height="620" rx="18" fill="#C8CDD3"/>
+    <rect x="145" y="140" width="380" height="560" rx="10" fill="url(#door)"/>
+    <rect x="320" y="230" width="72" height="230" rx="34" fill="#111B2C" fill-opacity="0.5"/>
+    <circle cx="470" cy="420" r="14" fill="#D0A45A"/>
+  </g>
+
+  <rect x="190" y="115" width="295" height="38" rx="18" fill="#EAF3FF" fill-opacity="0.18"/>
+  <text x="338" y="140" text-anchor="middle" fill="#EAF4FF" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600">Main Door Smart Control</text>
+
+  <g filter="url(#shadow)">
+    <rect x="700" y="90" width="410" height="660" rx="48" fill="url(#phone)"/>
+    <rect x="735" y="150" width="340" height="530" rx="24" fill="#EEF5FF"/>
+  </g>
+
+  <text x="905" y="205" text-anchor="middle" fill="#173B65" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="700">Main Door</text>
+  <text x="905" y="240" text-anchor="middle" fill="#4C6483" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="500">Remote Lock / Unlock</text>
+
+  <rect x="770" y="280" width="270" height="110" rx="18" fill="#E5F0FF" stroke="#CBDCF2"/>
+  <text x="905" y="322" text-anchor="middle" fill="#335982" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="600">Door Status</text>
+  <text x="905" y="358" text-anchor="middle" fill="#1D6D3D" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="800">CLOSED</text>
+
+  <rect x="770" y="420" width="125" height="86" rx="16" fill="#11A95D"/>
+  <text x="832" y="469" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="800">OPEN</text>
+
+  <rect x="915" y="420" width="125" height="86" rx="16" fill="#D0304D"/>
+  <text x="978" y="469" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="800">CLOSE</text>
+
+  <rect x="770" y="530" width="270" height="110" rx="16" fill="#EAF2FB" stroke="#CBDCF2"/>
+  <text x="800" y="572" fill="#496586" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="600">Last action:</text>
+  <text x="1010" y="572" text-anchor="end" fill="#1F3A5A" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">Close Command</text>
+  <text x="800" y="606" fill="#496586" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="600">Connection:</text>
+  <text x="1010" y="606" text-anchor="end" fill="#1D6D3D" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">Online</text>
+
+  <circle cx="905" cy="120" r="7" fill="#8CA8C9"/>
+</svg>

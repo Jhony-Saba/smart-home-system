@@ -1,0 +1,77 @@
+<svg width="960" height="1200" viewBox="0 0 960 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="960" y2="1200" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B5D68"/>
+      <stop offset="1" stop-color="#102744"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="130" y1="120" x2="830" y2="1080" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" stop-opacity="0.36"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.1"/>
+    </linearGradient>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F2FFFC" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#D8F8F2" stop-opacity="0.72"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="220" y1="850" x2="740" y2="850" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#20D8B8"/>
+      <stop offset="1" stop-color="#65E8D4"/>
+    </linearGradient>
+    <filter id="soft" x="-200" y="-200" width="1400" height="1600" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="55"/>
+    </filter>
+  </defs>
+
+  <rect width="960" height="1200" rx="56" fill="url(#bg)"/>
+  <circle cx="170" cy="150" r="180" fill="#86F4DE" fill-opacity="0.24" filter="url(#soft)"/>
+  <circle cx="810" cy="1020" r="230" fill="#62C8FF" fill-opacity="0.24" filter="url(#soft)"/>
+
+  <rect x="128" y="120" width="704" height="960" rx="48" fill="url(#glass)" stroke="#E3FFFA" stroke-opacity="0.45"/>
+
+  <rect x="190" y="190" width="580" height="190" rx="24" fill="#0C3147" fill-opacity="0.66"/>
+  <text x="230" y="248" fill="#E5FFFA" font-family="Segoe UI, Arial" font-size="34" font-weight="700">Smart Home Hub</text>
+  <text x="230" y="292" fill="#BEEDE4" font-family="Segoe UI, Arial" font-size="20">All devices connected and monitored</text>
+  <circle cx="700" cy="252" r="28" fill="#24D6B6"/>
+  <path d="M687 252L697 262L714 244" stroke="#083D3A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <g>
+    <path d="M245 525L480 340L715 525V790C715 814 695 834 671 834H289C265 834 245 814 245 790V525Z" fill="#0C3045" fill-opacity="0.78"/>
+    <path d="M208 535L480 300L752 535" stroke="#D6FFF7" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="425" y="660" width="110" height="174" rx="16" fill="#1BD0AE"/>
+    <circle cx="480" cy="742" r="8" fill="#0B3D3A"/>
+
+    <rect x="315" y="590" width="88" height="88" rx="12" fill="#C9FFF4" fill-opacity="0.9"/>
+    <line x1="359" y1="590" x2="359" y2="678" stroke="#9EE2D7"/>
+    <line x1="315" y1="634" x2="403" y2="634" stroke="#9EE2D7"/>
+
+    <rect x="557" y="590" width="88" height="88" rx="12" fill="#C9FFF4" fill-opacity="0.9"/>
+    <line x1="601" y1="590" x2="601" y2="678" stroke="#9EE2D7"/>
+    <line x1="557" y1="634" x2="645" y2="634" stroke="#9EE2D7"/>
+  </g>
+
+  <g stroke="#D8FFF8" stroke-width="9" stroke-linecap="round">
+    <path d="M480 250C562 250 628 316 628 398"/>
+    <path d="M480 279C546 279 599 332 599 398"/>
+    <path d="M480 308C530 308 570 348 570 398"/>
+    <circle cx="480" cy="398" r="10" fill="#D8FFF8" stroke="none"/>
+  </g>
+
+  <g>
+    <rect x="210" y="870" width="540" height="190" rx="26" fill="#0E3147" fill-opacity="0.62"/>
+
+    <rect x="238" y="900" width="156" height="62" rx="14" fill="url(#tile)"/>
+    <circle cx="268" cy="931" r="12" fill="#1CD4B4"/>
+    <text x="291" y="938" fill="#1E5D59" font-family="Segoe UI, Arial" font-size="18" font-weight="700">Lights</text>
+
+    <rect x="402" y="900" width="156" height="62" rx="14" fill="url(#tile)"/>
+    <circle cx="432" cy="931" r="12" fill="#59BCFF"/>
+    <text x="456" y="938" fill="#285777" font-family="Segoe UI, Arial" font-size="18" font-weight="700">Security</text>
+
+    <rect x="566" y="900" width="156" height="62" rx="14" fill="url(#tile)"/>
+    <circle cx="596" cy="931" r="12" fill="#7DDBA2"/>
+    <text x="620" y="938" fill="#2A6C50" font-family="Segoe UI, Arial" font-size="18" font-weight="700">Climate</text>
+
+    <rect x="238" y="978" width="484" height="52" rx="16" fill="url(#accent)"/>
+    <text x="480" y="1011" text-anchor="middle" fill="#0C3F3A" font-family="Segoe UI, Arial" font-size="26" font-weight="800">Connected. Safe. Efficient.</text>
+  </g>
+</svg>

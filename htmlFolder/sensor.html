@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sensor Monitor - Smart Home System</title>
+    <link rel="stylesheet" href="../cssFolder/sensor.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">HomeIQ Sensors</div>
+        <nav class="topnav">
+            <a href="../htmlFolder/main.html">Dashboard</a>
+            <a href="../htmlFolder/Energy.html">Energy</a>
+            <a href="../htmlFolder/Security.html">Security</a>
+        </nav>
+        <a class="back-link" href="../htmlFolder/main.html">Back</a>
+    </header>
+
+    <main class="page-shell">
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">ESP32 Live Monitor</p>
+                <h1>Temperature, humidity, and gas readings in one place</h1>
+                <p class="hero-text">
+                    This page reads the latest values sent by your ESP32 through
+                    <code>sensor.php</code> and refreshes automatically.
+                </p>
+            </div>
+
+            <div class="status-panel">
+                <span id="connectionBadge" class="badge badge-waiting">Waiting for data</span>
+                <p class="status-line">Last update: <span id="lastUpdated">No data yet</span></p>
+            </div>
+        </section>
+
+        <section class="sensor-grid">
+            <article class="sensor-card temperature-card">
+                <p class="sensor-label">Temperature</p>
+                <div class="sensor-value">
+                    <span id="temperatureValue">--</span>
+                    <span class="unit">&deg;C</span>
+                </div>
+                <p class="sensor-note">Room heat level from the ESP32 sensor</p>
+            </article>
+
+            <article class="sensor-card humidity-card">
+                <p class="sensor-label">Humidity</p>
+                <div class="sensor-value">
+                    <span id="humidityValue">--</span>
+                    <span class="unit">%</span>
+                </div>
+                <p class="sensor-note">Current air moisture percentage</p>
+            </article>
+
+            <article class="sensor-card gas-card">
+                <p class="sensor-label">Gas Sensor</p>
+                <div class="sensor-value">
+                    <span id="gasValue">--</span>
+                    <span class="unit">%</span>
+                </div>
+                <p class="sensor-note">Latest gas concentration reading</p>
+            </article>
+        </section>
+    </main>
+
+    <script>
+        const temperatureValueElement = document.getElementById("temperatureValue");
+        const humidityValueElement = document.getElementById("humidityValue");
+        const gasValueElement = document.getElementById("gasValue");
+        const lastUpdatedElement = document.getElementById("lastUpdated");
+        const connectionBadge = document.getElementById("connectionBadge");
+
+        async function loadSensorValues() {
+            try {
+                const params = new URLSearchParams({
+                    room_id: "1",
+                    gas_sensor_id: "1",
+                    temp_sensor_id: "2",
+                    humidity_sensor_id: "3"
+                });
+
+                const response = await fetch(`../phpFolder/sensor.php?${params.toString()}`);
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(data.message || "Unable to load sensor values.");
+                }
+
+                temperatureValueElement.textContent = data.temperature ?? "--";
+                humidityValueElement.textContent = data.humidity ?? "--";
+                gasValueElement.textContent = data.gas_value ?? "--";
+                lastUpdatedElement.textContent = data.last_updated || "Updated";
+                connectionBadge.textContent = "Sensors online";
+                connectionBadge.className = "badge badge-online";
+            } catch (error) {
+                temperatureValueElement.textContent = "--";
+                humidityValueElement.textContent = "--";
+                gasValueElement.textContent = "--";
+                lastUpdatedElement.textContent = "Unable to load sensor data";
+                connectionBadge.textContent = "Connection error";
+                connectionBadge.className = "badge badge-offline";
+                console.error("Failed to load sensor values:", error);
+            }
+        }
+
+        loadSensorValues();
+        setInterval(loadSensorValues, 2000);
+    </script>
+
+
+
+
+    
+</body>
+</html>

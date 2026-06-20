@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications - Smart Home</title>
+    <link rel="stylesheet" href="../cssFolder/notification.css">
+</head>
+<body>
+    <iframe class="page-bg" src="../htmlFolder/main.html" title="Main page background"></iframe>
+    <main class="app-shell">
+        <header class="topbar">
+            <h1>Notifications</h1>
+            <span class="topbar__meta" id="alertCount">0</span>
+        </header>
+
+        <section class="section-head">
+            <h2>Today</h2>
+            <span id="lastUpdated">Waiting for updates...</span>
+        </section>
+
+        <section aria-live="polite">
+            <div id="alertsList" class="notification-list"></div>
+        </section>
+
+        <footer class="bottom-actions">
+            <a class="back-link" href="../htmlFolder/main.html">Back to Dashboard</a>
+        </footer>
+    </main>
+
+    <script>
+        const apiUrl = "../phpFolder/notification.php";
+        const alertsList = document.getElementById("alertsList");
+        const alertCount = document.getElementById("alertCount");
+        const lastUpdated = document.getElementById("lastUpdated");
+        let knownAlertCodes = new Set();
+
+        async function ensureNotificationPermission() {
+            if (!("Notification" in window)) return false;
+            if (Notification.permission === "granted") return true;
+            if (Notification.permission === "denied") return false;
+            const permission = await Notification.requestPermission();
+            return permission === "granted";
+        }
+
+        function formatTime(isoTime) {
+            if (!isoTime) return "Waiting for updates...";
+            const date = new Date(isoTime);
+            if (Number.isNaN(date.getTime())) return "Updated recently";
+            return `Updated at ${date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;
+        }
+
+        function avatarText(type) {
+            if (type === "danger") return "!!";
+            if (type === "warning") return "!";
+            return "i";
+        }
+
+        function alertCard(alert) {
+            const type = alert.type || "info";
+            const title = alert.title || "Alert";
+            const message = alert.message || "Notification received.";
+            return `
+                <article class="notification-item ${type}">
+                    <div class="avatar ${type}">${avatarText(type)}</div>
+                    <div class="content">
+                        <p><strong>${title}</strong> ${message}</p>
+                        <span class="time">just now</span>
+                    </div>
+                </article>
+            `;
+        }
+
+        async function loadNotifications() {
+            try {
+                const response = await fetch(apiUrl, { cache: "no-store" });
+                const data = await response.json();
+                if (!response.ok || !data.success) throw new Error(data.message || "Failed to load notifications");
+
+                const alerts = Array.isArray(data.alerts) ? data.alerts : [];
+                alertCount.textContent = String(alerts.length);
+                lastUpdated.textContent = formatTime(data.last_updated);
+
+                if (alerts.length > 0) {
+                    alertsList.innerHTML = alerts.map(alertCard).join("");
+
+                    const currentCodes = new Set();
+                    for (const alert of alerts) {
+                        const code = String(alert.code || "");
+                        if (!code) continue;
+                        currentCodes.add(code);
+                        if (!knownAlertCodes.has(code) && await ensureNotificationPermission()) {
+                            new Notification(alert.title || "Smart Home Alert", {
+                                body: alert.message || "New alert detected."
+                            });
+                        }
+                    }
+                    knownAlertCodes = currentCodes;
+                } else {
+                    alertsList.innerHTML = "<article class='empty'>No new notifications.</article>";
+                    knownAlertCodes = new Set();
+                }
+            } catch (error) {
+                alertsList.innerHTML = "<article class='empty'>Could not load notifications.</article>";
+                alertCount.textContent = "-";
+                lastUpdated.textContent = "Connection issue";
+            }
+        }
+
+        loadNotifications();
+        setInterval(loadNotifications, 3000);
+    </script>
+</body>
+</html>

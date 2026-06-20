@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kitchen Control</title>
+    <link rel="stylesheet" href="../cssFolder/kitchen.css" />
+</head>
+<body>
+     <iframe class="page-bg" src="../htmlFolder/main.html" title="Main page background"></iframe>
+    <main class="panel">
+        <header class="panel__header">
+            <p class="panel__eyebrow">Smart Home</p>
+            <h1 class="panel__title">Kitchen</h1>
+            <p class="panel__subtitle">Manage windows, lighting, refrigerator, and gas.</p>
+        </header>
+
+        <section class="controls" aria-label="Kitchen controls">
+            <button class="control control--light" type="button" id="kitchen-light" data-device-id="4" data-room-id="1">
+                <span class="control__label">Light</span>
+                <span class="status status--off">off</span>
+            </button>
+
+            <button class="control control--tv" type="button" id="kitchen-window" data-device-id="5" data-room-id="1">
+                <span class="control__label">Window</span>
+                <span class="status status--off">close</span>
+            </button>
+
+            <button class="control control--ac" type="button" id="kitchen-gas" data-device-id="6" data-room-id="1">
+                <span class="control__label">Gas Stove</span>
+                <span class="status status--off">off</span>
+            </button>
+
+          
+
+            <button class="control control--tv" type="button" id="kitchen-fridge" data-device-id="7" data-room-id="1">
+                <span class="control__label">Refrigerator</span>
+                <span class="status status--off">off</span>
+            </button>
+        </section>
+
+        <button class="back" type="button">back</button>
+    </main>
+    <script src="../JsFolder/Kitchen.js"></script>
+</body>
+</html>

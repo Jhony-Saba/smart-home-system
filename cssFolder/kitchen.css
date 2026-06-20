@@ -1,0 +1,210 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --ink: #0b1020;
+    --muted: #667085;
+    --panel: #f8fafc;
+    --shadow: 0 20px 50px rgba(15, 23, 42, 0.18);
+    --light: #fef3c7;
+    --light-deep: #f59e0b;
+    --tv: #e0f2fe;
+    --tv-deep: #0284c7;
+    --ac: #dcfce7;
+    --ac-deep: #16a34a;
+}
+
+
+
+body {
+    min-height: 100vh;
+    font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    color: var(--ink);
+    background:
+        radial-gradient(circle at top left, #fef9c3 0%, transparent 45%),
+        radial-gradient(circle at top right, #e0f2fe 0%, transparent 40%),
+        radial-gradient(circle at bottom right, #dcfce7 0%, transparent 45%),
+        #f1f5f9;
+    display: grid;
+    place-items: center;
+    padding: 32px 16px;
+}
+
+
+
+
+.page-bg {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    z-index: 0;
+}
+
+
+
+.panel {
+    position: relative;
+    z-index: 1;
+
+    width: min(720px, 94vw);
+    background: var(--panel);
+    border-radius: 28px;
+    padding: 32px;
+    box-shadow: var(--shadow);
+    display: grid;
+    gap: 28px;
+}
+
+.panel__header {
+    display: grid;
+    gap: 10px;
+}
+
+.panel__eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    font-size: 0.75rem;
+    color: var(--muted);
+}
+
+.panel__title {
+    font-size: clamp(2rem, 3vw, 2.6rem);
+}
+
+.panel__subtitle {
+    color: var(--muted);
+    max-width: 40ch;
+}
+
+.controls {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.control {
+    border: 0;
+    padding: 26px 20px;
+    border-radius: 22px;
+    display: grid;
+    gap: 10px;
+    text-align: left;
+    background: #fff;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
+}
+
+.control__label {
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.control__hint,
+.status {
+    font-size: 0.95rem;
+    width: fit-content;
+    padding: 6px 12px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+    border: 1px solid transparent;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.status--off {
+    background: rgba(254, 226, 226, 0.95);
+    color: #b91c1c;
+    border-color: rgba(185, 28, 28, 0.2);
+    box-shadow: 0 8px 18px rgba(185, 28, 28, 0.12);
+}
+
+.status--on {
+    background: rgba(220, 252, 231, 0.98);
+    color: #15803d;
+    border-color: rgba(21, 128, 61, 0.2);
+    box-shadow: 0 8px 18px rgba(21, 128, 61, 0.14);
+}
+
+.control--light {
+    background: linear-gradient(140deg, var(--light), #fff);
+    border: 1px solid #fcd34d;
+}
+
+.control--tv {
+    background: linear-gradient(140deg, var(--tv), #fff);
+    border: 1px solid #7dd3fc;
+}
+
+.control--ac {
+    background: linear-gradient(140deg, var(--ac), #fff);
+    border: 1px solid #86efac;
+}
+
+.control--light:hover {
+    box-shadow: 0 18px 40px rgba(245, 158, 11, 0.22);
+    transform: translateY(-4px);
+}
+
+.control--tv:hover {
+    box-shadow: 0 18px 40px rgba(2, 132, 199, 0.22);
+    transform: translateY(-4px);
+}
+
+.control--ac:hover {
+    box-shadow: 0 18px 40px rgba(22, 163, 74, 0.22);
+    transform: translateY(-4px);
+}
+
+.control:active {
+    transform: translateY(0);
+}
+
+.back {
+    justify-self: start;
+    margin-top: 4px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 1px solid #cbd5f5;
+    background: #fff;
+    color: #1e3a8a;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    box-shadow: 0 10px 24px rgba(30, 58, 138, 0.12);
+}
+
+.back:hover {
+    background: #e0e7ff;
+}
+
+.back:active {
+    transform: translateY(2px) scale(0.98);
+    box-shadow: 0 6px 14px rgba(30, 58, 138, 0.16);
+    background: #c7d2fe;
+}
+
+.back {
+    border: 0;
+    padding: 12px 20px;
+    border-radius: 22px;
+    background: #fff;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
+    width: fit-content;
+    font-size: medium;
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-self: right;
+}

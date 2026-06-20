@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bedroom Control</title>
+    <link rel="stylesheet" href="../cssFolder/bedroom.css" />
+</head>
+<body>
+    <iframe class="page-bg" src="../htmlFolder/main.html" title="Main page background"></iframe>
+    <main class="panel">
+        <header class="panel__header">
+            <p class="panel__eyebrow">Smart Home</p>
+            <h1 class="panel__title">Bedroom</h1>
+            <p class="panel__subtitle">Control lighting, windows, and curtains.</p>
+        </header>
+
+        <section class="controls" aria-label="Bedroom controls">
+            <button class="control control--light" type="button" id="bedroom-light" data-device-id="10" data-room-id="2">
+                <span class="control__label">Light</span>
+                <span class="status status--off">off</span>
+            </button>
+
+            <button class="control control--tv" type="button" id="bedroom-window" data-device-id="11" data-room-id="2">
+                <span class="control__label">Window</span>
+                <span class="status status--off">close</span>
+            </button>
+
+            <button class="control control--ac" type="button" id="bedroom-curtains" data-device-id="12" data-room-id="2">
+                <span class="control__label">Curtains</span>
+                <span class="status status--off">close</span>
+            </button>
+        </section>
+
+        <button class="back" type="button">back</button>
+    </main>
+    <script src="../JsFolder/BedRoom.js"></script>
+</body>
+</html>

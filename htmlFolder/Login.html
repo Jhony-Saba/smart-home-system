@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../cssFolder/Login.css">
+    <title>Login Page</title>
+</head>
+
+<body>
+    <header class="login-header">
+        <h1>HomeIQ Smart Home</h1>
+        
+    </header>
+
+    <main class="container">
+        <section class="Logo" aria-label="Smart home preview">
+            <img src="../Images/Copilot_20260429_162713.png" alt="Smart home with family and connected zones" width="400" height="500" style="display:block;margin:0 auto;">
+          
+        </section>
+
+        <section class="content">
+            <p>Control Your Smart Home</p>
+            <h6>Sign in to manage devices, monitor sensors, and secure your family home in real time.</h6>
+
+            <ul class="feature-list" aria-label="Smart home features">
+                <li>Door, window, and light control from one dashboard</li>
+                <li>Live sensor values: temperature, water level, gas</li>
+                <li>Quick room access: Kitchen, Livingroom, Bedroom, Tank</li>
+            </ul>
+
+            <div class="input_part">
+                <form id="loginForm" action="../phpFolder/Login.php" method="post">
+                    <input type="text" name="username" id="username" placeholder="Enter your username" autocomplete="username">
+                    <input type="password" name="password" id="password" placeholder="Enter your password" autocomplete="current-password">
+                    <p id="passwordMessage"></p>
+                    <button type="submit" name="submit" id="submit" class="btn">Login</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script src="../JsFolder/Login.js"></script>
+</body>
+
+</html>
+
+
+

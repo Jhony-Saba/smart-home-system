@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Main Door</title>
+    <link rel="stylesheet" href="../cssFolder/livingRoom.css" />
+    <link rel="stylesheet" href="../cssFolder/mainDoor.css" />
+</head>
+<body>
+
+ <iframe class="page-bg" src="main.html" title="Main page background"></iframe>
+
+
+    <main class="panel">
+        <header class="panel__header">
+            <p class="panel__eyebrow">Smart Home</p>
+            <h1 class="panel__title">Main Door</h1>
+            <p class="panel__subtitle">Enter the door code to control access.</p>
+        </header>
+
+        <form class="door-card" action="" method="get">
+            <label for="door-code">Code Number</label>
+            <input id="door-code" type="password" inputmode="numeric" placeholder="Enter code" />
+
+            <div class="keypad" aria-label="Numeric keypad">
+                <button type="button" data-key="1">1</button>
+                <button type="button" data-key="2">2</button>
+                <button type="button" data-key="3">3</button>
+                <button type="button" data-key="4">4</button>
+                <button type="button" data-key="5">5</button>
+                <button type="button" data-key="6">6</button>
+                <button type="button" data-key="7">7</button>
+                <button type="button" data-key="8">8</button>
+                <button type="button" data-key="9">9</button>
+                <button type="button" class="zero" data-key="0">0</button>
+                <button type="button" class="delete" data-action="delete">Del</button>
+            </div>
+
+            <div class="actions">
+                <button class="open-btn" type="button" data-device-id="13" data-room-id="4">Open</button>
+                <p class="Status Status-closed">Closed</p>
+            </div>
+        </form>
+
+        <a class="back" href="main.html">back</a>
+    </main>
+
+    <script src="../JsFolder/MainDoor.js"></script>
+</body>
+</html>
